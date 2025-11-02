@@ -3,107 +3,281 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Profil Biografi</title>
+  <title>Sistem Keluhan Kampus</title>
   <link rel="stylesheet" href="style.css" />
-  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
 </head>
 <body>
-  <header>
+  <!-- Header -->
+  <header class="header">
     <div class="container">
-      <div class="profile-img-container">
-        <img src="profile.jpeg" alt="Foto profesional" class="profile-img" />
+      <div class="header-content">
+        <div class="logo">
+          <i class="fas fa-university"></i>
+          <h1>Sistem Keluhan Kampus</h1>
+        </div>
+        <nav class="nav">
+          <a href="#home" class="nav-link active" data-page="home">
+            <i class="fas fa-home"></i> Beranda
+          </a>
+          <a href="#form" class="nav-link" data-page="form">
+            <i class="fas fa-plus-circle"></i> Buat Keluhan
+          </a>
+          <a href="#list" class="nav-link" data-page="list">
+            <i class="fas fa-list"></i> Daftar Keluhan
+          </a>
+        </nav>
       </div>
-      <h1>Abraham Titioka</h1>
-      <p>Designer | Multimedia</p>
-
-<div class="social-links">
-  <a href="https://instagram.com/bram.titioka " class="social-icon" target="_blank">
-    <i class="fab fa-instagram"></i>
-  </a>
-  <a href="https://wa.me/6281259964975" class="social-icon" target="_blank">
-    <i class="fab fa-whatsapp"></i>
-  </a>
-  <a href="https://facebook.com/bramtitioka.titioka" class="social-icon" target="_blank">
-    <i class="fab fa-facebook-f"></i>
-  </a>
-</div>
-
     </div>
   </header>
 
-  <main class="container main-content">
-    <aside class="sidebar">
-      <div class="info-card">
-        <h3>Info Pribadi</h3>
-        <div class="info-item">
-          <i class="fas fa-calendar-alt"></i>
-          <div><strong>Tanggal Lahir</strong><p>10 Agustus 2004</p></div>
-        </div>
-        <div class="info-item">
-          <i class="fas fa-map-marker-alt"></i>
-          <div><strong>Lokasi</strong><p>Maluku, Indonesia</p></div>
-        </div>
-        <div class="info-item">
-          <i class="fas fa-envelope"></i>
-          <div><strong>Email</strong><p>bramtitioka@gmail.com</p></div>
-        </div>
-        <div class="info-item">
-          <i class="fas fa-phone-alt"></i>
-          <div><strong>Telepon</strong><p>+62 81259964975</p></div>
-        </div>
-      </div>
-
-      <div class="info-card">
-        <h3>Bahasa</h3>
-        <div class="info-item"><span>Bahasa Indonesia</span></div>
-      </div>
-
-      <div class="info-card">
-        <h3>Keahlian</h3>
-        <div class="skills"><span class="skill">Kepemimpinan</span></div>
-      </div>
-      <div class="info-card">
-        <div class="skills"><span class="skill">Desain Grafis</span></div>
-        <div class="skills"><span class="skill">Multimedia</span></div>
-      </div>
-    </aside>
-
-    <section class="content">
-      <div class="section">
-        <h2>Tentang Saya</h2>
-        <p>Saya anak ke 3 dari 4 bersaudara. Saya sangat mencintai keluarga saya. Keluarga adalah motivasi dan tujuan saya adalah membahagiakan mereka.</p>
-        <p>Saya sekarang kuliah di UKIM. Saya suka fotografi, editing video, olahraga, dan musik.</p>
-      </div>
-
-      <div class="section">
-        <h2>Pendidikan</h2>
-        <div class="timeline">
-          <div class="timeline-item">
-            <div class="timeline-year"></div>
-            <h3>Universitas Kristen Indonesia Maluku</h3>
-            <p>Mahasiswa Teknik Informatika</p>
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+      
+      <!-- Home Page -->
+      <section id="home" class="page active">
+        <div class="hero">
+          <div class="hero-content">
+            <h2>Selamat Datang di Sistem Keluhan Kampus</h2>
+            <p>Platform untuk menyampaikan keluhan, saran, dan masukan demi meningkatkan kualitas kampus kita bersama.</p>
+            <div class="hero-stats">
+              <div class="stat-card">
+                <i class="fas fa-clipboard-list"></i>
+                <h3 id="total-complaints">0</h3>
+                <p>Total Keluhan</p>
+              </div>
+              <div class="stat-card">
+                <i class="fas fa-clock"></i>
+                <h3 id="pending-complaints">0</h3>
+                <p>Menunggu</p>
+              </div>
+              <div class="stat-card">
+                <i class="fas fa-check-circle"></i>
+                <h3 id="resolved-complaints">0</h3>
+                <p>Selesai</p>
+              </div>
+            </div>
+            <button class="btn btn-primary" onclick="navigateTo('form')">
+              <i class="fas fa-plus"></i> Buat Keluhan Baru
+            </button>
           </div>
-          <div class="timeline-item">
-            <div class="timeline-year">2019-2022</div>
-            <h3>SMA Negeri 12 Kepulauan Tanimbar</h3>
-            <p>Jurusan IPS</p>
+          <div class="hero-image">
+            <i class="fas fa-comments"></i>
           </div>
         </div>
-      </div>
 
-      <div class="section">
-        <h2>Hobi & Minat</h2>
-        <div class="hobbies">
-          <div class="hobby"><i class="fas fa-fish"></i><span>Memancing</span></div>
-          <div class="hobby"><i class="fas fa-running"></i><span>Olahraga</span></div>
-          <div class="hobby"><i class="fas fa-music"></i><span>Musik</span></div>
-          <div class="hobby"><i class="fas fa-camera"></i><span>Fotografi</span></div>
+        <div class="info-section">
+          <h3>Kategori Keluhan</h3>
+          <div class="category-grid">
+            <div class="category-card">
+              <i class="fas fa-chalkboard-teacher"></i>
+              <h4>Akademik</h4>
+              <p>Perkuliahan, dosen, jadwal</p>
+            </div>
+            <div class="category-card">
+              <i class="fas fa-building"></i>
+              <h4>Fasilitas</h4>
+              <p>Ruang kelas, lab, perpustakaan</p>
+            </div>
+            <div class="category-card">
+              <i class="fas fa-users"></i>
+              <h4>Administrasi</h4>
+              <p>Pelayanan, dokumen, pembayaran</p>
+            </div>
+            <div class="category-card">
+              <i class="fas fa-wifi"></i>
+              <h4>Teknologi</h4>
+              <p>Internet, sistem, aplikasi</p>
+            </div>
+            <div class="category-card">
+              <i class="fas fa-utensils"></i>
+              <h4>Kantin</h4>
+              <p>Kebersihan, harga, pelayanan</p>
+            </div>
+            <div class="category-card">
+              <i class="fas fa-ellipsis-h"></i>
+              <h4>Lainnya</h4>
+              <p>Keluhan umum lainnya</p>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <!-- Form Page -->
+      <section id="form" class="page">
+        <div class="form-container">
+          <div class="form-header">
+            <i class="fas fa-edit"></i>
+            <h2>Buat Keluhan Baru</h2>
+            <p>Sampaikan keluhan Anda dengan jelas dan lengkap</p>
+          </div>
+          
+          <form id="complaint-form" class="complaint-form">
+            <div class="form-group">
+              <label for="name">
+                <i class="fas fa-user"></i> Nama Lengkap <span class="required">*</span>
+              </label>
+              <input type="text" id="name" name="name" required placeholder="Masukkan nama lengkap Anda">
+            </div>
+
+            <div class="form-group">
+              <label for="nim">
+                <i class="fas fa-id-card"></i> NIM <span class="required">*</span>
+              </label>
+              <input type="text" id="nim" name="nim" required placeholder="Masukkan NIM Anda">
+            </div>
+
+            <div class="form-group">
+              <label for="email">
+                <i class="fas fa-envelope"></i> Email <span class="required">*</span>
+              </label>
+              <input type="email" id="email" name="email" required placeholder="contoh@email.com">
+            </div>
+
+            <div class="form-group">
+              <label for="phone">
+                <i class="fas fa-phone"></i> No. Telepon
+              </label>
+              <input type="tel" id="phone" name="phone" placeholder="08xxxxxxxxxx">
+            </div>
+
+            <div class="form-group">
+              <label for="category">
+                <i class="fas fa-tag"></i> Kategori Keluhan <span class="required">*</span>
+              </label>
+              <select id="category" name="category" required>
+                <option value="">Pilih kategori</option>
+                <option value="Akademik">Akademik</option>
+                <option value="Fasilitas">Fasilitas</option>
+                <option value="Administrasi">Administrasi</option>
+                <option value="Teknologi">Teknologi</option>
+                <option value="Kantin">Kantin</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="title">
+                <i class="fas fa-heading"></i> Judul Keluhan <span class="required">*</span>
+              </label>
+              <input type="text" id="title" name="title" required placeholder="Ringkasan singkat keluhan Anda">
+            </div>
+
+            <div class="form-group">
+              <label for="description">
+                <i class="fas fa-align-left"></i> Deskripsi Keluhan <span class="required">*</span>
+              </label>
+              <textarea id="description" name="description" rows="6" required placeholder="Jelaskan keluhan Anda secara detail..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>
+                <i class="fas fa-exclamation-circle"></i> Tingkat Urgensi <span class="required">*</span>
+              </label>
+              <div class="radio-group">
+                <label class="radio-label">
+                  <input type="radio" name="urgency" value="Rendah" required>
+                  <span class="radio-custom"></span>
+                  <span class="urgency-badge urgency-low">Rendah</span>
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="urgency" value="Sedang" required checked>
+                  <span class="radio-custom"></span>
+                  <span class="urgency-badge urgency-medium">Sedang</span>
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="urgency" value="Tinggi" required>
+                  <span class="radio-custom"></span>
+                  <span class="urgency-badge urgency-high">Tinggi</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="reset" class="btn btn-secondary">
+                <i class="fas fa-redo"></i> Reset
+              </button>
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-paper-plane"></i> Kirim Keluhan
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- List Page -->
+      <section id="list" class="page">
+        <div class="list-container">
+          <div class="list-header">
+            <div>
+              <h2><i class="fas fa-list"></i> Daftar Keluhan</h2>
+              <p>Lihat semua keluhan yang telah disampaikan</p>
+            </div>
+            <div class="filter-controls">
+              <select id="filter-category" class="filter-select">
+                <option value="">Semua Kategori</option>
+                <option value="Akademik">Akademik</option>
+                <option value="Fasilitas">Fasilitas</option>
+                <option value="Administrasi">Administrasi</option>
+                <option value="Teknologi">Teknologi</option>
+                <option value="Kantin">Kantin</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+              <select id="filter-status" class="filter-select">
+                <option value="">Semua Status</option>
+                <option value="Menunggu">Menunggu</option>
+                <option value="Diproses">Diproses</option>
+                <option value="Selesai">Selesai</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="complaints-list" class="complaints-list">
+            <!-- Complaints will be dynamically inserted here -->
+          </div>
+
+          <div id="empty-state" class="empty-state">
+            <i class="fas fa-inbox"></i>
+            <h3>Belum Ada Keluhan</h3>
+            <p>Belum ada keluhan yang disampaikan. Buat keluhan pertama Anda!</p>
+            <button class="btn btn-primary" onclick="navigateTo('form')">
+              <i class="fas fa-plus"></i> Buat Keluhan
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </div>
   </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 Sistem Keluhan Kampus. Dibuat untuk meningkatkan kualitas kampus.</p>
+    </div>
+  </footer>
+
+  <!-- Modal for Complaint Details -->
+  <div id="complaint-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Detail Keluhan</h3>
+        <button class="modal-close" onclick="closeModal()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div id="modal-body" class="modal-body">
+        <!-- Content will be dynamically inserted -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">
+    <i class="fas fa-check-circle"></i>
+    <span id="toast-message"></span>
+  </div>
 
   <script src="script.js"></script>
 </body>
